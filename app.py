@@ -57,7 +57,7 @@ def page(title, description, content):
     return f"""<!doctype html><html lang="vi"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | DiaAgent</title><style>{CSS}</style><script src="/interface.js" defer></script><body>
-<header><a class="brand" href="/">DiaAgent <small>PROJECT 01 · V2</small></a>
+<header><a class="brand" href="/">DiaAgent <small>PROJECT 01 · V3</small></a>
 <nav><a href="/">Phân tích</a><a href="/tri-thuc">Hỏi đáp</a><a href="/faq">FAQ</a><a href="/tra-cuu">Tra cứu</a><a href="/thuc-nghiem">Thực nghiệm</a><a href="/giam-sat">Giám sát</a><button type="button" id="theme" aria-pressed="false">Sáng / tối</button></nav></header>
 <main><div class="hero"><div class="eyebrow">PHÁT TRIỂN CÁC HỆ THỐNG THÔNG MINH</div>
 <h1>{title}</h1><p>{description}</p></div>
@@ -70,10 +70,39 @@ def evidence(hits):
     for hit in hits:
         path = hit.get("path")
         graph = f'<p class="graph-path">{escape(" → ".join(path))}</p>' if path else ""
+        if hit.get("excerpt"):
+            graph += f'<p><strong>Đoạn trong tài liệu gốc</strong><br>{escape(hit["excerpt"])}</p>'
+        if hit.get("graph_read") == "cypher":
+            graph += f'<p>Neo4j · {escape(hit["id"])} → FROM_SOURCE → {escape(hit["source"])}</p>'
+        if hit["id"] == "K24" and engine.knowledge.driver:
+            graph += '<p><a href="/do-thi/k24">Xem đường đi bằng Cypher</a></p>'
         items.append(f'<li><a href="{escape(hit["url"])}" rel="noreferrer">'
                      f'{hit["id"]} · {escape(hit["title"])}</a><br><small>{escape(hit["source"])}</small>'
                      f'<details><summary>Xem bằng chứng</summary>{graph}<p>{escape(hit["text"])}</p></details></li>')
     return "".join(items)
+
+
+def graph_demo():
+    query = (ROOT / "data/demo_k24.cypher").read_text("utf8").strip().rstrip(";")
+    driver = engine.knowledge.driver
+    if driver is None:
+        return page("Đồ thị bằng chứng K24", "Neo4j chưa kết nối.", "")
+    rows, _, _ = driver.execute_query(query, database_=os.getenv("NEO4J_DATABASE", "neo4j"))
+    cards = []
+    for row in rows:
+        path = row["path"]
+        nodes = list(path.nodes)
+        labels = [nodes[0]["name"], nodes[1]["name"], nodes[2]["id"], nodes[3]["name"]]
+        steps = []
+        for i, label in enumerate(labels):
+            rel = path.relationships[i].type if i < len(path.relationships) else ""
+            steps.append(f"<li><strong>{escape(label)}</strong><br><small>{escape(rel)}</small></li>")
+        cards.append('<ol class="architecture-steps">' + "".join(steps) + "</ol>"
+                     + f'<p><a href="{escape(row["source"])}">Mở trang PDF {row["page"]} của CDC</a></p>'
+                     + f'<p>{escape(row["excerpt"])}</p>')
+    return page("Đồ thị bằng chứng K24", "Kết quả truy vấn trực tiếp trong Neo4j.",
+                '<section class="panel"><h2>Đường đi đến nguồn</h2>' + "".join(cards)
+                + '<h3>Truy vấn Cypher</h3><pre style="white-space:pre-wrap">' + escape(query) + "</pre></section>")
 
 
 def architecture_overview():
@@ -139,7 +168,7 @@ def analysis(values=None):
                '<label>Trường so sánh<select name="compare_field"><option value="blood_glucose_level">Glucose máu</option>'
                f'<option value="bmi"{selected}>BMI</option></select></label>'
                f'<label>Giá trị giả định<input name="compare_value" inputmode="decimal" value="{value}"></label></details>')
-    return page("Hệ đa agent hỗ trợ đái tháo đường","DiaAgent v2 kết hợp mô hình, cờ luật, bằng chứng và giám sát từng lượt.",
+    return page("Hệ đa agent hỗ trợ đái tháo đường","DiaAgent v3 kết hợp mô hình, cờ luật, bằng chứng và giám sát từng lượt.",
                 f'{architecture_overview()}<div class="columns"><form class="panel" method="post"><span class="tag">HỒ SƠ GIẢ ĐỊNH</span><h2>Dữ liệu đầu vào</h2>'
                 f'<div class="fields">{inputs}</div>'
                 '<label>Thời điểm đo glucose<select name="glucose_timing"><option value="unknown">Chưa rõ</option>'
@@ -168,7 +197,7 @@ def knowledge(values=None):
     if os.getenv("GEMINI_API_KEY"):
         consent = ('<label class="check"><input type="checkbox" name="external"> '
                    'Dùng Gemini để diễn giải. Chỉ nhập câu hỏi kiến thức chung.</label>')
-    return page("Hỏi đáp tri thức", "Hỏi bằng tiếng Việt. Tra cứu kiến thức từ Nhà thuốc FPT Long Châu và xem nguồn cho từng câu trả lời.",
+    return page("Hỏi đáp tri thức", "Hỏi bằng tiếng Việt. Tra cứu kiến thức từ Nhà thuốc FPT Long Châu và CDC, có liên kết tới trang tài liệu.",
                 f'<div class="panel"><form id="knowledge-form" action="/tri-thuc" method="post">'
                 f'<label>Câu hỏi<input name="question" maxlength="300" list="sample-questions" required value="{escape(question)}" '
                 f'placeholder="Ví dụ: Xét nghiệm HbA1c phản ánh bao lâu?"></label>'
@@ -258,6 +287,11 @@ class Handler(BaseHTTPRequestHandler):
             record=engine.monitor.trace(path.rsplit("/",1)[-1])
             return self.respond(json.dumps(record or {"error":"Không tìm thấy mã lượt."},ensure_ascii=False),
                                 "application/json",200 if record else 404)
+        if path == "/do-thi/k24":
+            try:
+                return self.respond(graph_demo())
+            except Exception:
+                return self.respond("Neo4j tạm thời chưa trả kết quả.", "text/plain; charset=utf-8", 503)
         if path == "/tra-cuu":
             try:
                 params = parse_qs(request.query, max_num_fields=8)

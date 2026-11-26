@@ -15,7 +15,10 @@
     "text": "HbA1c phản ánh mức đường huyết trung bình trong khoảng hai đến ba tháng gần đây. Xét nghiệm hỗ trợ phát hiện và theo dõi đái tháo đường.",
     "keys": "HbA1c a1c hemoglobin glycat",
     "url": "https://nhathuoclongchau.com.vn/bai-viet/chi-so-hb-a1c-binh-thuong-la-bao-nhieu-khi-nao-nen-lam-xet-nghiem-hb-a1-c.html",
-    "source": "Nhà thuốc FPT Long Châu"
+    "source": "Nhà thuốc FPT Long Châu",
+    "section": "Xét nghiệm HbA1c là gì?",
+    "excerpt": "Xét nghiệm HbA1c là một xét nghiệm máu quan trọng giúp đánh giá mức đường huyết trung bình",
+    "source_sha256": "626c4d71dd557276a6ba8af8991fa9c04c39cfa44d9fecb399f5448db6c18cb3"
   },
   {
     "id": "K03",
@@ -60,7 +63,10 @@
     "text": "Có thể ưu tiên rau, thực phẩm giàu chất xơ, cá hoặc thịt nạc; điều chỉnh lượng tinh bột thay vì bỏ hẳn nhóm này. Khẩu phần cụ thể còn phụ thuộc sức khỏe và nhu cầu mỗi người.",
     "keys": "chế độ ăn ăn gì tinh bột thực đơn dinh dưỡng ăn uống lành mạnh",
     "url": "https://nhathuoclongchau.com.vn/bai-viet/cach-xay-dung-che-do-an-cho-nguoi-tieu-duong.html",
-    "source": "Nhà thuốc FPT Long Châu"
+    "source": "Nhà thuốc FPT Long Châu",
+    "section": "Nguyên tắc cơ bản trong chế độ ăn cho người tiểu đường",
+    "excerpt": "Một trong những cách quan trọng nhất để kiểm soát bệnh tiểu đường là tuân thủ chế độ",
+    "source_sha256": "771ba9933d944e64922cb51810f48527e3978b912795c70d1317b4146e49ece5"
   },
   {
     "id": "K08",
@@ -123,7 +129,10 @@
     "text": "Hút thuốc có liên quan đến nguy cơ đái tháo đường típ 2 và có thể làm việc kiểm soát bệnh khó hơn. Có thể hỏi cơ sở y tế về hỗ trợ cai thuốc.",
     "keys": "hút thuốc thuốc lá cai thuốc",
     "url": "https://nhathuoclongchau.com.vn/bai-viet/benh-tieu-duong-co-lien-quan-den-hut-thuoc-la-khong-50643.html",
-    "source": "Nhà thuốc FPT Long Châu"
+    "source": "Nhà thuốc FPT Long Châu",
+    "section": "Cai thuốc lá phòng bệnh tiểu đường",
+    "excerpt": "Việc hút thuốc lá có thể làm cho bệnh tiểu đường trở nên tồi tệ hơn rất nhiều.",
+    "source_sha256": "d6845fc2f598537df5e1e325f5da11042e6e5d49e86f9d8774bea75d03a5bf36"
   },
   {
     "id": "K15",
@@ -214,6 +223,22 @@
     "keys": "sổ theo dõi tiểu đường tái khám ghi chép mục tiêu kết quả xét nghiệm",
     "url": "https://www.cdc.gov/diabetes/pdfs/library/Steps-care-record-508.pdf#page=1",
     "source": "CDC · My Diabetes Care Record · trang PDF 1 (trang in 5)",
-    "page": 1
+    "page": 1,
+    "source_sha256": "2a90ee3e46143b6a8252ddc8d5ed77d6c5760b12f43072e34a46819459d39892",
+    "excerpt": "Write down goals to help you live well with diabetes. Get regular check-ups and write down the dates and results of all tests. Take this record with you to your health care visits. A1C: Get this checked at least 2 times each year. My A1C Goal: A1C TEST DATE A1C TEST RESULT Blood Pressure: Get this checked at every visit. My Blood Pressure Goal: BLOOD PRESSURE DATE BLOOD PRESSURE RESULT Cholesterol: Get this checked 1 time each year. My Cholesterol Goal: CHOLESTEROL TEST DATE CHOLESTEROL TEST RESULT",
+    "section": "My Diabetes Care Record"
+  },
+  {
+    "id": "K25",
+    "topic": "Theo dõi",
+    "title": "Phiếu kiểm tra khi tái khám",
+    "text": "Ở trang thứ hai, mẫu sổ CDC dành các ô để ghi ngày và kết quả kiểm tra bàn chân, cân nặng, rà soát kế hoạch tự chăm sóc và danh sách thuốc. Người bệnh trao đổi với nhân viên y tế về lịch kiểm tra phù hợp.",
+    "keys": "phiếu kiểm tra bàn chân cân nặng rà soát danh sách thuốc kế hoạch tự chăm sóc khi tái khám",
+    "url": "https://www.cdc.gov/diabetes/pdfs/library/Steps-care-record-508.pdf#page=2",
+    "source": "CDC · My Diabetes Care Record · trang PDF 2 (trang in 6)",
+    "page": 2,
+    "source_sha256": "2a90ee3e46143b6a8252ddc8d5ed77d6c5760b12f43072e34a46819459d39892",
+    "excerpt": "FOOT CHECK WEIGHT CHECK REVIEW SELF-CARE PLAN REVIEW MEDICINES",
+    "section": "My Diabetes Care Record"
   }
 ]

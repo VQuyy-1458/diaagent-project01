@@ -271,5 +271,16 @@
       "so theo doi dai thao duong",
       "so tai kham"
     ]
+  },
+  {
+    "id": "K25",
+    "head": "Phiếu kiểm tra khi tái khám",
+    "relation": "Theo dõi",
+    "tail": "Bàn chân, cân nặng, kế hoạch tự chăm sóc và thuốc",
+    "aliases": [
+      "phieu kiem tra",
+      "ke hoach tu cham soc",
+      "ra soat danh sach thuoc"
+    ]
   }
 ]

@@ -49,7 +49,7 @@ def graph(*, use_neo4j=True):
         driver.execute_query("""
             UNWIND $docs AS row
             MERGE (p:P1Passage {id: row.id})
-            SET p.title=row.title, p.text=row.text, p.keys=row.keys, p.page=row.page
+            SET p.title=row.title, p.text=row.text, p.keys=row.keys, p.page=row.page, p.excerpt=row.excerpt, p.section=row.section, p.source_sha256=row.source_sha256
             MERGE (t:P1Topic {name: row.topic})
             MERGE (s:P1Source {url: row.url})
             SET s.name=row.source
@@ -69,7 +69,7 @@ def graph(*, use_neo4j=True):
             MATCH (p:P1Passage)-[:ABOUT]->(t:P1Topic),
                   (p)-[:FROM_SOURCE]->(s:P1Source)
             WHERE p.id IN keys($current) AND s.url = $current[p.id]
-            RETURN p.id AS id, p.title AS title, p.text AS text, p.keys AS keys, p.page AS page,
+            RETURN p.id AS id, p.title AS title, p.text AS text, p.keys AS keys, p.page AS page, p.excerpt AS excerpt, p.section AS section, p.source_sha256 AS source_sha256,
                    t.name AS topic, s.url AS url, s.name AS source ORDER BY id
             """, current={row["id"]:row["url"] for row in docs}, **options)
         edges, _, _ = driver.execute_query("""

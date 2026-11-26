@@ -13,10 +13,10 @@ from uuid import uuid4
 
 from agents import FAQ, KnowledgeAgent, PredictionAgent, graph, read, words
 from answering import answer_from_evidence, format_claims
-from graph_store import load_graph
+from graph_store import load_graph, open_driver, question_paths
 from large_model import CATEGORIES, FIELDS, LABS, RANGES, clean, encode
 
-VERSION = "diaagent-v2.0"
+VERSION = "diaagent-v3.1"
 ROOT = Path(__file__).resolve().parent
 try:
     MODEL_VERSION = sha256((ROOT / "results/large_model.json").read_bytes()).hexdigest()[:12]
@@ -201,6 +201,8 @@ class KGRAGAgent(Agent):
     def __init__(self, docs, relations, backend):
         self.kb = KnowledgeAgent(docs, relations)
         self.backend = backend
+        self.driver = open_driver() if backend == "Neo4j" else None
+        self.urls = {doc["id"]: doc["url"] for doc in docs}
         self.counts = [Counter(words(d["title"] + " " + d["keys"] + " " + d["text"])) for d in docs]
         self.average_length = sum(map(lambda c: sum(c.values()), self.counts)) / len(docs)
 
@@ -255,6 +257,17 @@ class KGRAGAgent(Agent):
             if source_id:
                 exact = next(d for d in self.kb.docs if d["id"] == source_id)
                 hits = [exact] + [h for h in hits if h["id"] != source_id][:2]
+        if self.driver and hits and mode == "hybrid":
+            paths = question_paths(self.driver, " ".join(words(question)), [h["id"] for h in hits], self.urls)
+            if any(h["id"] not in paths for h in hits):
+                raise RuntimeError("Neo4j evidence path missing")
+            if not focus and not source_id:
+                by_id = {h["id"]: h for h in hits}
+                for key, row in paths.items():
+                    if row["strength"] and key not in by_id:
+                        by_id[key] = next(d for d in self.kb.docs if d["id"] == key)
+                hits = sorted(by_id.values(), key=lambda h: -paths[h["id"]]["strength"])[:5]
+            hits = [dict(h, **paths[h["id"]], graph_read="cypher") for h in hits]
         for hit in hits:
             edge=self.kb.relations.get(hit["id"])
             if edge and "path" not in hit:
