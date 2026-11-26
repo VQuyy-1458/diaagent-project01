@@ -260,5 +260,16 @@
       "glucose luc doi",
       "glucose bat ky"
     ]
+  },
+  {
+    "id": "K24",
+    "head": "Sổ theo dõi tiểu đường",
+    "relation": "Ghi nhận",
+    "tail": "Mục tiêu, ngày kiểm tra và kết quả",
+    "aliases": [
+      "so theo doi tieu duong",
+      "so theo doi dai thao duong",
+      "so tai kham"
+    ]
   }
 ]

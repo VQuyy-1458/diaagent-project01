@@ -205,5 +205,15 @@
     "keys": "ngưỡng glucose lúc đói bất kỳ thời điểm đo đường huyết",
     "url": "https://www.cdc.gov/diabetes/diabetes-testing/index.html",
     "source": "CDC"
+  },
+  {
+    "id": "K24",
+    "topic": "Theo dõi",
+    "title": "Sổ theo dõi tiểu đường khi tái khám",
+    "text": "Mẫu sổ của CDC có chỗ ghi mục tiêu HbA1c, huyết áp và cholesterol. Với mỗi chỉ số, ghi ngày kiểm tra và kết quả tương ứng. Mang sổ đến buổi tái khám để cùng nhân viên y tế xem lại.",
+    "keys": "sổ theo dõi tiểu đường tái khám ghi chép mục tiêu kết quả xét nghiệm",
+    "url": "https://www.cdc.gov/diabetes/pdfs/library/Steps-care-record-508.pdf#page=1",
+    "source": "CDC · My Diabetes Care Record · trang PDF 1 (trang in 5)",
+    "page": 1
   }
 ]
