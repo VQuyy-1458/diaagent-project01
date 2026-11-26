@@ -53,11 +53,12 @@ def serve():
             while db.poll() is None and web.poll() is None:
                 time.sleep(.5)
             if web.poll() is None:
-                print("Neo4j process exited; web remains available with its loaded knowledge graph", flush=True)
+                print("Neo4j exited; restarting the service", flush=True)
+                return db.returncode or 1
             return web.wait()
         except (OSError, subprocess.CalledProcessError) as exc:
-            print(f"Neo4j setup failed ({type(exc).__name__}); web remains available", flush=True)
-            return web.wait()
+            print(f"Neo4j setup failed ({type(exc).__name__})", flush=True)
+            return 1
         finally:
             if web is not None and web.poll() is None:
                 web.terminate()

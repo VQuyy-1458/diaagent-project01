@@ -357,12 +357,16 @@ MONITOR = MonitoringAgent()
 
 
 class CoordinatorV2:
-    def __init__(self, *, use_neo4j=True, monitor=None):
+    def __init__(self, *, use_neo4j=True, monitor=None, require_neo4j=False):
         self.monitor = monitor or MONITOR
         try:
             docs, relations, self.backend = load_graph(use_neo4j=use_neo4j)
         except Exception:
+            if require_neo4j:
+                raise
             docs, relations, self.backend = graph(use_neo4j=False)
+        if require_neo4j and (self.backend != "Neo4j" or not docs or not relations):
+            raise RuntimeError("Neo4j returned an incomplete knowledge graph")
         self.data_agent = PatientDataAgent()
         self.dl = DLPredictionAgent()
         self.rules = RuleBasedAgent()

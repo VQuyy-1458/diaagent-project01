@@ -3,7 +3,6 @@ from html import escape
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import os
-import threading
 import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -17,32 +16,22 @@ if __name__ == "__main__" and os.getenv("RENDER") == "true" and not os.getenv("N
     install_signal_handler()
     raise SystemExit(serve())
 
-warming_neo4j = os.getenv("DIAAGENT_STARTING_DB") == "1"
-engine = Coordinator(use_neo4j=not warming_neo4j)
-
-
 def initialize_engine():
-    global engine
-    from neo4j import GraphDatabase
-    from neo4j.exceptions import ServiceUnavailable
-
+    if os.getenv("RENDER") != "true" and os.getenv("DIAAGENT_STARTING_DB") != "1":
+        return Coordinator()
+    # Render uses TCP readiness. Bind the port only after reading the graph.
     deadline = time.monotonic() + 360
-    try:
-        with GraphDatabase.driver(os.environ["NEO4J_URI"], auth=None, connection_timeout=2) as driver:
-            while time.monotonic() < deadline:
-                try:
-                    driver.verify_connectivity()
-                    break
-                except ServiceUnavailable:
-                    time.sleep(2)
-            else:
-                raise RuntimeError("Neo4j readiness timeout")
-        engine = Coordinator()
-        print("Neo4j knowledge base ready", flush=True)
-    except Exception:
-        import traceback
-        traceback.print_exc()
-        print("Neo4j initialization failed; serving the local graph snapshot", flush=True)
+    while True:
+        try:
+            return Coordinator(require_neo4j=True)
+        except Exception as error:
+            if time.monotonic() >= deadline:
+                raise RuntimeError("Neo4j initialization timed out") from error
+            print(f"Waiting for Neo4j ({type(error).__name__})", flush=True)
+            time.sleep(3)
+
+
+engine = initialize_engine()
 
 stats = read("results/large_metrics.json")
 ROOT = Path(__file__).resolve().parent
@@ -331,7 +320,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__=="__main__":
-    if warming_neo4j:
-        threading.Thread(target=initialize_engine, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0",int(os.getenv("PORT","8000"))),Handler).serve_forever()
 
