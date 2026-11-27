@@ -219,26 +219,26 @@
     "id": "K24",
     "topic": "Theo dõi",
     "title": "Sổ theo dõi tiểu đường khi tái khám",
-    "text": "Mẫu sổ của CDC có chỗ ghi mục tiêu HbA1c, huyết áp và cholesterol. Với mỗi chỉ số, ghi ngày kiểm tra và kết quả tương ứng. Mang sổ đến buổi tái khám để cùng nhân viên y tế xem lại.",
-    "keys": "sổ theo dõi tiểu đường tái khám ghi chép mục tiêu kết quả xét nghiệm",
+    "text": "Mẫu sổ CDC có ô ghi mục tiêu cho các chỉ số sau: HbA1c, huyết áp, cholesterol. Với mỗi chỉ số, sổ có cột ngày kiểm tra và kết quả. CDC đề nghị mang sổ đến buổi khám.",
+    "keys": "Sổ theo dõi tiểu đường khi tái khám HbA1c, huyết áp, cholesterol",
     "url": "https://www.cdc.gov/diabetes/pdfs/library/Steps-care-record-508.pdf#page=1",
     "source": "CDC · My Diabetes Care Record · trang PDF 1 (trang in 5)",
     "page": 1,
+    "excerpt": "My Diabetes Care Record Write down goals to help you live well with diabetes. Get regular check-ups and write down the dates and results of all tests. Take this record with you to your health care visits. A1C: Get this checked at least 2 times each year. My A1C Goal: A1C TEST DATE A1C TEST RESULT Blood Pressure: Get this checked at every visit. My Blood Pressure Goal: BLOOD PRESSURE DATE BLOOD PRESSURE RESULT Cholesterol: Get this checked 1 time each year. My Cholesterol Goal: CHOLESTEROL TEST DATE CHOLESTEROL TEST RESULT",
     "source_sha256": "2a90ee3e46143b6a8252ddc8d5ed77d6c5760b12f43072e34a46819459d39892",
-    "excerpt": "Write down goals to help you live well with diabetes. Get regular check-ups and write down the dates and results of all tests. Take this record with you to your health care visits. A1C: Get this checked at least 2 times each year. My A1C Goal: A1C TEST DATE A1C TEST RESULT Blood Pressure: Get this checked at every visit. My Blood Pressure Goal: BLOOD PRESSURE DATE BLOOD PRESSURE RESULT Cholesterol: Get this checked 1 time each year. My Cholesterol Goal: CHOLESTEROL TEST DATE CHOLESTEROL TEST RESULT",
     "section": "My Diabetes Care Record"
   },
   {
     "id": "K25",
     "topic": "Theo dõi",
     "title": "Phiếu kiểm tra khi tái khám",
-    "text": "Ở trang thứ hai, mẫu sổ CDC dành các ô để ghi ngày và kết quả kiểm tra bàn chân, cân nặng, rà soát kế hoạch tự chăm sóc và danh sách thuốc. Người bệnh trao đổi với nhân viên y tế về lịch kiểm tra phù hợp.",
-    "keys": "phiếu kiểm tra bàn chân cân nặng rà soát danh sách thuốc kế hoạch tự chăm sóc khi tái khám",
+    "text": "Trong phần theo dõi mỗi lần khám, mẫu CDC liệt kê các mục: bàn chân, cân nặng, kế hoạch tự chăm sóc, danh sách thuốc.",
+    "keys": "Phiếu kiểm tra khi tái khám bàn chân, cân nặng, kế hoạch tự chăm sóc, danh sách thuốc",
     "url": "https://www.cdc.gov/diabetes/pdfs/library/Steps-care-record-508.pdf#page=2",
     "source": "CDC · My Diabetes Care Record · trang PDF 2 (trang in 6)",
     "page": 2,
-    "source_sha256": "2a90ee3e46143b6a8252ddc8d5ed77d6c5760b12f43072e34a46819459d39892",
     "excerpt": "FOOT CHECK WEIGHT CHECK REVIEW SELF-CARE PLAN REVIEW MEDICINES",
+    "source_sha256": "2a90ee3e46143b6a8252ddc8d5ed77d6c5760b12f43072e34a46819459d39892",
     "section": "My Diabetes Care Record"
   }
 ]

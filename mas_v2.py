@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import math
+import re
 import os
 from pathlib import Path
 import threading
@@ -369,6 +370,30 @@ class RLAgent:
 MONITOR = MonitoringAgent()
 
 
+def personal_diabetes_question(question):
+    """Recognize requests to determine a person's diabetes status from a chat message."""
+    normalized = " ".join(words(question))
+    match = re.fullmatch(
+        r"(?:cho (?:toi|em|minh) hoi |lieu )?(.+?) "
+        r"(?:co (?:phai )?)?(?:dang |da )?(?:bi |mac |la benh nhan )?"
+        r"(?:benh )?(?:dai thao duong|tieu duong)(?: (?:tip|type|tuy[pb]) [12])?"
+        r"(?: (?:hay )?(?:khong|ko|k|kh|chua|a|vay|ha))(?: a)?", normalized)
+    if not match:
+        return False
+    subject = match.group(1)
+    if re.fullmatch(r"(?:toi|minh|em|con|ban ay|nguoi nay|nguoi do|anh ay|co ay|ong ay|ba ay)", subject):
+        return True
+    if re.fullmatch(r"(?:bo|ba|me|ong|anh|chi|em|con|ban|thay|co|chu|bac)(?: cua)? (?:toi|minh|em|con)", subject):
+        return True
+    if re.fullmatch(r"(?:thay|co giao|thay giao|bac si|ong|ba|chu|chi|anh|co) [a-z]+(?: [a-z]+){0,3}", subject):
+        return True
+    # A capitalized personal name may appear without a title.
+    original = question.strip().split()
+    return len(original) >= len(subject.split()) and all(
+        token[:1].isupper() for token in original[:len(subject.split())]
+    ) and subject.split()[0] not in {"nguoi", "benh", "an", "uong", "hut", "beo", "tap"}
+
+
 class CoordinatorV2:
     def __init__(self, *, use_neo4j=True, monitor=None, require_neo4j=False):
         self.monitor = monitor or MONITOR
@@ -431,6 +456,10 @@ class CoordinatorV2:
             result["needs_review"] = True
             if urgent:
                 result["evidence"] = [d for d in self.kb.docs if d["id"] == "K01"]
+            return finish()
+        if personal_diabetes_question(question):
+            result.update(status="needs_review", answer_mode="Giới hạn thông tin",
+                          answer="Mình không thể xác định một người có mắc tiểu đường chỉ từ câu hỏi này. Nếu bạn muốn tìm hiểu, mình có thể giải thích xét nghiệm HbA1c là gì.")
             return finish()
         data = None
         if profile is not None:

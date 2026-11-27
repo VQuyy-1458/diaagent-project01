@@ -1,5 +1,5 @@
 """Version the teaching thresholds and export the active graph as self-contained Cypher."""
-from source_evidence import attach_evidence
+from source_evidence import attach_web_evidence, extract_pdf_records
 import json
 from pathlib import Path
 
@@ -24,29 +24,16 @@ def export():
         dict(id="K23", topic="Xét nghiệm", title="Ngưỡng glucose phụ thuộc thời điểm đo",
              text="CDC nêu glucose lúc đói từ 126 mg/dL và glucose bất kỳ từ 200 mg/dL thuộc ngưỡng tham khảo đái tháo đường. Cần biết thời điểm đo và được nhân viên y tế xác nhận. Dataset không ghi thời điểm đo glucose.",
              keys="ngưỡng glucose lúc đói bất kỳ thời điểm đo đường huyết", url=source, source="CDC"),
-        dict(id="K24", topic="Theo dõi", title="Sổ theo dõi tiểu đường khi tái khám",
-             text="Mẫu sổ của CDC có chỗ ghi mục tiêu HbA1c, huyết áp và cholesterol. Với mỗi chỉ số, ghi ngày kiểm tra và kết quả tương ứng. Mang sổ đến buổi tái khám để cùng nhân viên y tế xem lại.",
-             keys="sổ theo dõi tiểu đường tái khám ghi chép mục tiêu kết quả xét nghiệm",
-             url="https://www.cdc.gov/diabetes/pdfs/library/Steps-care-record-508.pdf#page=1",
-             source="CDC · My Diabetes Care Record · trang PDF 1 (trang in 5)", page=1),
-        dict(id="K25", topic="Theo dõi", title="Phiếu kiểm tra khi tái khám",
-             text="Ở trang thứ hai, mẫu sổ CDC dành các ô để ghi ngày và kết quả kiểm tra bàn chân, cân nặng, rà soát kế hoạch tự chăm sóc và danh sách thuốc. Người bệnh trao đổi với nhân viên y tế về lịch kiểm tra phù hợp.",
-             keys="phiếu kiểm tra bàn chân cân nặng rà soát danh sách thuốc kế hoạch tự chăm sóc khi tái khám",
-             url="https://www.cdc.gov/diabetes/pdfs/library/Steps-care-record-508.pdf#page=2",
-             source="CDC · My Diabetes Care Record · trang PDF 2 (trang in 6)", page=2)
     ]
     docs = [d for d in docs if d["id"] not in {"K22", "K23", "K24", "K25"}] + additions
     relations = [r for r in relations if r["id"] not in {"K22", "K23", "K24", "K25"}] + [
         dict(id="K22", head="HbA1c", relation="Ngưỡng tham khảo", tail="HbA1c từ 6,5%", aliases=["nguong hba1c", "hba1c cao", "chi so hba1c"]),
         dict(id="K23", head="Glucose", relation="Ngưỡng theo thời điểm", tail="Lúc đói hoặc bất kỳ", aliases=["nguong glucose", "glucose luc doi", "glucose bat ky"]),
-        dict(id="K24", head="Sổ theo dõi tiểu đường", relation="Ghi nhận",
-             tail="Mục tiêu, ngày kiểm tra và kết quả", aliases=["so theo doi tieu duong", "so theo doi dai thao duong", "so tai kham"]),
-        dict(id="K25", head="Phiếu kiểm tra khi tái khám", relation="Theo dõi",
-             tail="Bàn chân, cân nặng, kế hoạch tự chăm sóc và thuốc",
-             aliases=["phieu kiem tra", "ke hoach tu cham soc", "ra soat danh sach thuoc"])
-
     ]
-    attach_evidence(docs)
+    attach_web_evidence(docs)
+    pdf_docs, pdf_edges = extract_pdf_records(DATA / "Steps-care-record-508.pdf")
+    docs.extend(pdf_docs)
+    relations.extend(pdf_edges)
     for name, rows in (("kb.json", docs), ("relations.json", relations)):
         (DATA / name).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     (DATA / "thresholds_v2.json").write_text(json.dumps(dict(version="cdc-testing-2024-v2",
@@ -70,6 +57,11 @@ MERGE (p)-[:FROM_SOURCE]->(s);
 """
     text += "\nUNWIND " + literal(relations) + """ AS row
 MATCH (p:P1Passage {id: row.id})
+OPTIONAL MATCH (:P1Concept)-[old:KNOWLEDGE_LINK {evidence_id: row.id}]->(previous:P1Concept)
+WHERE row.id IN ['K24','K25'] AND previous.name <> row.tail
+OPTIONAL MATCH (previous)-[support:SUPPORTED_BY]->(p)
+FOREACH (link IN [old, support] | DELETE link)
+WITH DISTINCT row, p
 MERGE (head:P1Concept {name: row.head})
 MERGE (tail:P1Concept {name: row.tail})
 MERGE (head)-[r:KNOWLEDGE_LINK {evidence_id: row.id}]->(tail)

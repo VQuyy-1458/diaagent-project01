@@ -263,9 +263,9 @@
   },
   {
     "id": "K24",
-    "head": "Sổ theo dõi tiểu đường",
+    "head": "Sổ theo dõi tiểu đường khi tái khám",
     "relation": "Ghi nhận",
-    "tail": "Mục tiêu, ngày kiểm tra và kết quả",
+    "tail": "HbA1c, huyết áp, cholesterol",
     "aliases": [
       "so theo doi tieu duong",
       "so theo doi dai thao duong",
@@ -276,7 +276,7 @@
     "id": "K25",
     "head": "Phiếu kiểm tra khi tái khám",
     "relation": "Theo dõi",
-    "tail": "Bàn chân, cân nặng, kế hoạch tự chăm sóc và thuốc",
+    "tail": "bàn chân, cân nặng, kế hoạch tự chăm sóc, danh sách thuốc",
     "aliases": [
       "phieu kiem tra",
       "ke hoach tu cham soc",

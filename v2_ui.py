@@ -21,7 +21,7 @@ def report_details(result):
     explanation += '<details class="v2-details"><summary>Đồ thị bằng chứng</summary><ul>'+paths+'</ul><p>Mỗi cạnh dẫn đến đoạn và URL gốc trong danh sách nguồn.</p></details>'
     explanation += f'<p class="request-id">Mã lượt <code>{text(result["request_id"])}</code> · {audit["elapsed_ms"]:.1f} ms</p>'
     explanation += '<details class="v2-details"><summary>Xuất kết quả JSON</summary><p>Kết quả của lượt này có thể sao chép từ khung dưới.</p><textarea readonly aria-label="Kết quả JSON" rows="7">'+text(json.dumps(result,ensure_ascii=False,indent=2))+'</textarea></details>'
-    return f'<p class="status-pill" role="status">{STATUS[result["status"]]} · DiaAgent v2</p>'+explanation
+    return f'<p class="status-pill" role="status">{STATUS[result["status"]]} · {escape(result["version"])}</p>'+explanation
 
 def monitoring_page(page, engine):
     stats = engine.monitor.metrics()

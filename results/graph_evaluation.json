@@ -1,7 +1,7 @@
 {
   "Đồ thị JSON": {
     "n": 40,
-    "hit1": 38,
+    "hit1": 37,
     "hit3": 40,
     "cases": [
       {
@@ -13,7 +13,7 @@
         "page_ok": true,
         "concepts": 3,
         "expected_concepts": 3,
-        "milliseconds": 1.9
+        "milliseconds": 2.5
       },
       {
         "question": "So theo doi dai thao duong ghi muc tieu nao?",
@@ -24,7 +24,7 @@
         "page_ok": true,
         "concepts": 2,
         "expected_concepts": 2,
-        "milliseconds": 1.7
+        "milliseconds": 1.5
       },
       {
         "question": "Phiếu kiểm tra khi tái khám theo dõi những gì?",
@@ -46,7 +46,7 @@
         "page_ok": true,
         "concepts": 2,
         "expected_concepts": 2,
-        "milliseconds": 2.7
+        "milliseconds": 1.6
       },
       {
         "question": "Thuốc metformin thuộc nhóm sử dụng nào?",
@@ -57,7 +57,7 @@
         "page_ok": null,
         "concepts": 1,
         "expected_concepts": 1,
-        "milliseconds": 1.5
+        "milliseconds": 1.4
       },
       {
         "question": "Hút thuốc lá ảnh hưởng ra sao?",
@@ -68,7 +68,7 @@
         "page_ok": null,
         "concepts": 2,
         "expected_concepts": 2,
-        "milliseconds": 1.7
+        "milliseconds": 1.6
       },
       {
         "question": "Xét nghiệm HbA1c phản ánh điều gì?",
@@ -79,7 +79,7 @@
         "page_ok": null,
         "concepts": 1,
         "expected_concepts": 1,
-        "milliseconds": 1.8
+        "milliseconds": 1.4
       },
       {
         "question": "Chế độ ăn cho người mắc tiểu đường nên chọn thực phẩm nào?",
@@ -90,28 +90,28 @@
         "page_ok": null,
         "concepts": 1,
         "expected_concepts": 1,
-        "milliseconds": 1.6
+        "milliseconds": 1.7
       }
     ],
-    "median_ms": 1.7
+    "median_ms": 1.6
   },
   "demo_path": {
     "nodes": [
       {
-        "name": "Sổ theo dõi tiểu đường"
+        "name": "Sổ theo dõi tiểu đường khi tái khám"
       },
       {
-        "name": "Mục tiêu, ngày kiểm tra và kết quả"
+        "name": "HbA1c, huyết áp, cholesterol"
       },
       {
         "source_sha256": "2a90ee3e46143b6a8252ddc8d5ed77d6c5760b12f43072e34a46819459d39892",
-        "keys": "sổ theo dõi tiểu đường tái khám ghi chép mục tiêu kết quả xét nghiệm",
+        "keys": "Sổ theo dõi tiểu đường khi tái khám HbA1c, huyết áp, cholesterol",
         "section": "My Diabetes Care Record",
-        "id": "K24",
-        "text": "Mẫu sổ của CDC có chỗ ghi mục tiêu HbA1c, huyết áp và cholesterol. Với mỗi chỉ số, ghi ngày kiểm tra và kết quả tương ứng. Mang sổ đến buổi tái khám để cùng nhân viên y tế xem lại.",
         "page": 1,
-        "excerpt": "Write down goals to help you live well with diabetes. Get regular check-ups and write down the dates and results of all tests. Take this record with you to your health care visits. A1C: Get this checked at least 2 times each year. My A1C Goal: A1C TEST DATE A1C TEST RESULT Blood Pressure: Get this checked at every visit. My Blood Pressure Goal: BLOOD PRESSURE DATE BLOOD PRESSURE RESULT Cholesterol: Get this checked 1 time each year. My Cholesterol Goal: CHOLESTEROL TEST DATE CHOLESTEROL TEST RESULT",
-        "title": "Sổ theo dõi tiểu đường khi tái khám"
+        "id": "K24",
+        "text": "Mẫu sổ CDC có ô ghi mục tiêu cho các chỉ số sau: HbA1c, huyết áp, cholesterol. Với mỗi chỉ số, sổ có cột ngày kiểm tra và kết quả. CDC đề nghị mang sổ đến buổi khám.",
+        "title": "Sổ theo dõi tiểu đường khi tái khám",
+        "excerpt": "My Diabetes Care Record Write down goals to help you live well with diabetes. Get regular check-ups and write down the dates and results of all tests. Take this record with you to your health care visits. A1C: Get this checked at least 2 times each year. My A1C Goal: A1C TEST DATE A1C TEST RESULT Blood Pressure: Get this checked at every visit. My Blood Pressure Goal: BLOOD PRESSURE DATE BLOOD PRESSURE RESULT Cholesterol: Get this checked 1 time each year. My Cholesterol Goal: CHOLESTEROL TEST DATE CHOLESTEROL TEST RESULT"
       },
       {
         "name": "CDC · My Diabetes Care Record · trang PDF 1 (trang in 5)",
@@ -125,7 +125,7 @@
     ],
     "page": 1,
     "url": "https://www.cdc.gov/diabetes/pdfs/library/Steps-care-record-508.pdf#page=1",
-    "excerpt": "Write down goals to help you live well with diabetes. Get regular check-ups and write down the dates and results of all tests. Take this record with you to your health care visits. A1C: Get this checked at least 2 times each year. My A1C Goal: A1C TEST DATE A1C TEST RESULT Blood Pressure: Get this checked at every visit. My Blood Pressure Goal: BLOOD PRESSURE DATE BLOOD PRESSURE RESULT Cholesterol: Get this checked 1 time each year. My Cholesterol Goal: CHOLESTEROL TEST DATE CHOLESTEROL TEST RESULT"
+    "excerpt": "My Diabetes Care Record Write down goals to help you live well with diabetes. Get regular check-ups and write down the dates and results of all tests. Take this record with you to your health care visits. A1C: Get this checked at least 2 times each year. My A1C Goal: A1C TEST DATE A1C TEST RESULT Blood Pressure: Get this checked at every visit. My Blood Pressure Goal: BLOOD PRESSURE DATE BLOOD PRESSURE RESULT Cholesterol: Get this checked 1 time each year. My Cholesterol Goal: CHOLESTEROL TEST DATE CHOLESTEROL TEST RESULT"
   },
   "Neo4j": {
     "n": 40,
@@ -141,7 +141,7 @@
         "page_ok": true,
         "concepts": 3,
         "expected_concepts": 3,
-        "milliseconds": 9.4
+        "milliseconds": 8.6
       },
       {
         "question": "So theo doi dai thao duong ghi muc tieu nao?",
@@ -152,7 +152,7 @@
         "page_ok": true,
         "concepts": 2,
         "expected_concepts": 2,
-        "milliseconds": 8.6
+        "milliseconds": 10.8
       },
       {
         "question": "Phiếu kiểm tra khi tái khám theo dõi những gì?",
@@ -163,7 +163,7 @@
         "page_ok": true,
         "concepts": 3,
         "expected_concepts": 3,
-        "milliseconds": 10.2
+        "milliseconds": 11.8
       },
       {
         "question": "Ra soat danh sach thuoc va ke hoach tu cham soc ghi o dau?",
@@ -174,7 +174,7 @@
         "page_ok": true,
         "concepts": 2,
         "expected_concepts": 2,
-        "milliseconds": 10.8
+        "milliseconds": 10.1
       },
       {
         "question": "Thuốc metformin thuộc nhóm sử dụng nào?",
@@ -185,7 +185,7 @@
         "page_ok": null,
         "concepts": 1,
         "expected_concepts": 1,
-        "milliseconds": 7.7
+        "milliseconds": 10.9
       },
       {
         "question": "Hút thuốc lá ảnh hưởng ra sao?",
@@ -196,7 +196,7 @@
         "page_ok": null,
         "concepts": 2,
         "expected_concepts": 2,
-        "milliseconds": 9.9
+        "milliseconds": 8.1
       },
       {
         "question": "Xét nghiệm HbA1c phản ánh điều gì?",
@@ -207,7 +207,7 @@
         "page_ok": null,
         "concepts": 1,
         "expected_concepts": 1,
-        "milliseconds": 11.1
+        "milliseconds": 8.9
       },
       {
         "question": "Chế độ ăn cho người mắc tiểu đường nên chọn thực phẩm nào?",
@@ -218,9 +218,9 @@
         "page_ok": null,
         "concepts": 1,
         "expected_concepts": 1,
-        "milliseconds": 10.7
+        "milliseconds": 9.3
       }
     ],
-    "median_ms": 10.1
+    "median_ms": 9.7
   }
 }
